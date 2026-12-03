@@ -1,0 +1,63 @@
+* { box-sizing: border-box }
+:root { color-scheme:light; font-family:Arial,Helvetica,sans-serif; --gold:#ffca40 }
+body { margin:0; min-height:100svh; display:flex; flex-direction:column; position:relative; isolation:isolate; color:white; background:#123e8e }
+.rays { position:absolute; inset:0; z-index:-1; background-image:url("assets/padrao.svg"); background-size:224px 224px }
+main { width:min(92%,28rem); margin:auto; padding:clamp(1.2rem,4vh,3rem) 0 1.35rem; text-align:center }
+h1 { margin:0 0 clamp(1.3rem,3.3vh,2.4rem); line-height:0 }
+.brand-logo { display:block; margin:auto; width:min(78%,21rem); height:auto }
+nav { display:flex; flex-direction:column; align-items:center; gap:.8rem }
+.row { width:min(100%,22rem); min-height:3.3rem; padding:.55rem 1rem; display:flex; gap:.8rem; align-items:center; justify-content:center; text-decoration:none; border-radius:.7rem; font-weight:700; background:var(--bg); color:var(--ink,white); box-shadow:0 3px 0 #06286680; transition:transform .15s }
+.whatsapp { --bg:#08773e; width:min(100%,24rem); min-height:4.1rem }
+.bolao { --bg:#fff; --ink:#133f87 }.instagram { --bg:#211b32 }.site { --bg:#046399 }.mapa { --bg:#ffd05a; --ink:#3c2c09 }
+.stub { display:grid; place-items:center }.stub svg { width:1.5rem; height:1.5rem }.label { display:flex; flex-direction:column; gap:.15rem; align-items:flex-start; text-align:left }.label strong { font-size:1.07rem }.whatsapp strong { font-size:1.22rem }.label small { font-weight:400; font-size:.875rem }
+.row:focus-visible { outline:3px solid white; outline-offset:4px }
+@media (hover:hover) { .row:hover { transform:translateY(-2px) } }
+footer { display:flex; justify-content:center; align-items:center; gap:1rem; flex-wrap:wrap; padding:.65rem 1rem 1.3rem; font-size:.84rem }footer span { display:inline-flex; align-items:center; gap:.45rem }footer span>b { border:1px solid #adc7e7; border-radius:5px; padding:2px 5px }footer .clover { font-size:.55rem }
+.clover{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;width:2.2em;height:2.2em;color:var(--gold);transform:rotate(-8deg);gap:1px;flex:none}
+.clover b{background:currentColor;border-radius:85% 85% 10% 85%}.clover b:nth-child(2){transform:rotate(90deg)}.clover b:nth-child(3){transform:rotate(-90deg)}.clover b:nth-child(4){transform:rotate(180deg)}
+/* O recorte acompanha a borda da página e preserva a coluna de links. */
+.volantes {
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:min(calc(50% - 13.5rem), 39rem);
+  aspect-ratio:1.03;
+  overflow:hidden;
+  isolation:isolate;
+  pointer-events:none;
+}
+.volantes img {
+  position:absolute;
+  display:block;
+  width:52%;
+  height:auto;
+  transform-origin:50% 0;
+  box-shadow:0 3px 12px #07255855;
+}
+.volantes .lotofacil {
+  left:0;
+  top:10%;
+  transform:rotate(-17deg);
+}
+.volantes .quina {
+  left:23%;
+  top:24%;
+  z-index:1;
+  transform:rotate(-12deg);
+}
+.volantes .mega-sena {
+  left:46%;
+  top:40%;
+  z-index:2;
+  transform:rotate(13deg);
+}
+@media(max-width:920px) {
+  .volantes {
+    position:relative;
+    width:min(96%, 25rem);
+    aspect-ratio:1.16;
+    margin:1.2rem auto 0;
+  }
+}
+@media(max-width:480px) { main { width:min(89%,25rem); padding-top:1rem } .brand-logo { width:min(72%,16rem) } nav { gap:.67rem } .bolao,.instagram,.site,.mapa { width:94% } }
+@media(prefers-reduced-motion:reduce) { .row { transition:none } }
